@@ -12,7 +12,7 @@ dist
 dist-ssr
 *.local
 
-src/APIKey/*
+src/backend/apikey/*
 
 # Editor directories and files
 .vscode/*

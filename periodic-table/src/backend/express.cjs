@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const fs = require("fs");
+const apiKey = require('./apikey/apikey.cjs');
 
 const app = express();
 
@@ -46,7 +47,7 @@ app.get('/periodictable/:element', (req, res) => {
         if (parsedData.error) {
             fetch(`https://api.apiverve.com/v1/periodictable/?name=${element}`, {
                 headers: {
-                    'x-api-key': '03cd4b01-af15-4539-9539-8a7063947c75'
+                    'x-api-key': apiKey
                 },
                 method: 'GET'
             })
@@ -65,7 +66,7 @@ app.get('/periodictable/:element', (req, res) => {
     else {
         fetch(`https://api.apiverve.com/v1/periodictable/?name=${element}`, {
             headers: {
-                'x-api-key': '03cd4b01-af15-4539-9539-8a7063947c75'
+                'x-api-key': apiKey
             },
             method: 'GET'
         })
