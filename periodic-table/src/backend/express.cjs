@@ -54,9 +54,9 @@ app.get('/periodictable/:element', (req, res) => {
                 .then(data => {
                     fs.writeFileSync(`./JSONs/${element}.json`, JSON.stringify(data));
                     res.json(data);
+                    return;
                 });
         }
-        res.json(parsedData);
     }
     else {
         fetch(`https://api.apiverve.com/v1/periodictable/?name=${element}`, {
