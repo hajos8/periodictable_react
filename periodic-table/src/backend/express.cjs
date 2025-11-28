@@ -28,7 +28,7 @@ app.get('/periodictable/:element', (req, res) => {
     const dirName = "./JSONs";
     const element = req.params.element;
 
-    if(!elements.includes(element)) {
+    if (!elements.includes(element)) {
         res.status(404);
         return;
     }
@@ -41,8 +41,23 @@ app.get('/periodictable/:element', (req, res) => {
 
     if (fileNames.includes(`${element}.json`)) {
         const data = fs.readFileSync(`${dirName}/${element}.json`, 'utf-8');
-        res.json(JSON.parse(data));
-    } 
+        const parsedData = JSON.parse(data);
+
+        if (parsedData.error) {
+            fetch(`https://api.apiverve.com/v1/periodictable/?name=${element}`, {
+                headers: {
+                    'x-api-key': '03cd4b01-af15-4539-9539-8a7063947c75'
+                },
+                method: 'GET'
+            })
+                .then(response => response.json())
+                .then(data => {
+                    fs.writeFileSync(`./JSONs/${element}.json`, JSON.stringify(data));
+                    res.json(data);
+                });
+        }
+        res.json(parsedData);
+    }
     else {
         fetch(`https://api.apiverve.com/v1/periodictable/?name=${element}`, {
             headers: {
