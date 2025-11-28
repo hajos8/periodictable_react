@@ -57,6 +57,10 @@ app.get('/periodictable/:element', (req, res) => {
                     return;
                 });
         }
+        else {
+            res.json(parsedData);
+            return;
+        }
     }
     else {
         fetch(`https://api.apiverve.com/v1/periodictable/?name=${element}`, {
